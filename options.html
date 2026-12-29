@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F404X Suspender</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body class="options">
+  <main>
+    <header class="head">
+    <h1 class="brand"><img src="icons/icon.svg" alt="">F404X Suspender</h1>
+    <div class="langs" role="radiogroup" data-i18n-label="language">
+      <label><input type="radio" name="lang" value="en" aria-label="English"><span>EN</span></label>
+      <label><input type="radio" name="lang" value="ru" aria-label="Русский"><span>RU</span></label>
+      <label><input type="radio" name="lang" value="es" aria-label="Español"><span>ES</span></label>
+      <label><input type="radio" name="lang" value="pt-BR" aria-label="Português (Brasil)"><span>PT</span></label>
+    </div>
+    </header>
+
+    <section class="card">
+      <h2 data-i18n="when"></h2>
+      <label class="row">
+        <span><b data-i18n="minutes"></b><small data-i18n="minutesHint"></small></span>
+        <input class="field field--number" id="minutes" type="number" min="0" max="525600" step="1" required>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="keep"></h2>
+      <label class="row"><span><b data-i18n="keepPinned"></b></span><input class="switch" id="keepPinned" type="checkbox" role="switch"></label>
+      <label class="row"><span><b data-i18n="keepAudible"></b></span><input class="switch" id="keepAudible" type="checkbox" role="switch"></label>
+      <label class="row"><span><b data-i18n="keepUnsaved"></b><small data-i18n="keepUnsavedHint"></small></span><input class="switch" id="keepUnsaved" type="checkbox" role="switch"></label>
+      <label class="row"><span><b data-i18n="keepOffline"></b><small data-i18n="keepOfflineHint"></small></span><input class="switch" id="keepOffline" type="checkbox" role="switch"></label>
+      <form class="block" id="rules-form">
+        <label for="rules"><b data-i18n="neverSuspend"></b><small data-i18n="neverSuspendHint"></small></label>
+        <textarea class="field" id="rules" rows="5" spellcheck="false" autocomplete="off" aria-describedby="rules-error"></textarea>
+        <div class="actions"><button class="button" type="submit" data-i18n="save"></button><span class="done" id="rules-done" role="status"></span></div>
+        <p class="error" id="rules-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="screen"></h2>
+      <label class="row"><span><b data-i18n="wakeOnOpen"></b><small data-i18n="wakeOnOpenHint"></small></span><input class="switch" id="wakeOnOpen" type="checkbox" role="switch"></label>
+      <label class="row"><span><b data-i18n="showPage"></b></span><input class="switch" id="showPage" type="checkbox" role="switch"></label>
+      <label class="row">
+        <span><b data-i18n="titleMark"></b></span>
+        <select class="field" id="titleMark"><option value="" data-i18n="none"></option></select>
+      </label>
+      <label class="row">
+        <span><b data-i18n="wakeSeconds"></b></span>
+        <input class="field field--number" id="wakeSeconds" type="number" min="0" max="5" step="0.1" required>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="safety"></h2>
+      <div class="block">
+        <p data-i18n="safetyHint"></p>
+        <div class="actions"><button class="button" id="copy" type="button"></button><span class="done" id="copy-done" role="status"></span></div>
+      </div>
+      <div class="block" id="recover-block" hidden>
+        <p data-i18n="recoverHint"></p>
+        <div class="actions"><button class="button button--primary" id="recover" type="button"></button></div>
+      </div>
+    </section>
+    <p class="note" data-i18n="shortcut"></p>
+  </main>
+</body>
+</html>

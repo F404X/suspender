@@ -1,0 +1,154 @@
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url(fonts/plex-latin-400.woff2); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; src: url(fonts/plex-latin-600.woff2); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url(fonts/plex-cyrillic-400.woff2); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; src: url(fonts/plex-cyrillic-600.woff2); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; src: url(fonts/grotesk-latin-700.woff2); }
+
+/* Palette from F404X/f404x-portfolio (dark theme). */
+:root {
+  color-scheme: dark;
+  --bg: #0b1018;
+  --panel: #111827;
+  --art: #1a2434;
+  --text: #ebeff7;
+  --muted: #a5b2c5;
+  --line: #2a374b;
+  --accent: #f6ca47;
+  --ink: #242014;
+  --grid: #f6ca4717;
+  --control-line: #64758f;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+}
+/* Space Grotesk has no Cyrillic; use one face for the whole heading. */
+:root:lang(ru) { --display: "IBM Plex Sans", system-ui, sans-serif; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--sans); }
+h1, h2, p, fieldset, legend { margin: 0; padding: 0; border: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.button {
+  min-height: 38px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 5px;
+  background: var(--panel); font-weight: 600; cursor: pointer;
+}
+.button:hover { border-color: var(--accent); }
+.button:disabled { opacity: .5; pointer-events: none; }
+.button--primary { border-color: var(--accent); background: var(--accent); color: var(--ink); }
+.button--primary:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+/* Popup */
+.popup { width: 360px; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 9px; font: 700 18px/1 "Space Grotesk", system-ui, sans-serif; }
+.brand img { width: 24px; height: 24px; }
+.popup .brand { font-size: 16px; white-space: nowrap; }
+.popup .langs span { padding: 5px 7px; }
+
+.langs { display: flex; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); }
+.langs label { position: relative; cursor: pointer; }
+.langs span { display: block; padding: 5px 10px; border-radius: 4px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.langs label:hover span { color: var(--text); }
+.langs input:checked + span { background: var(--accent); color: var(--ink); }
+
+.hero {
+  padding: 18px 16px 16px; border-bottom: 1px solid var(--line); background-color: var(--art);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.hero p { color: var(--muted); }
+.hero strong { display: block; font: 700 26px/1.2 var(--display); letter-spacing: -.03em; color: var(--accent); }
+.hero .button { width: 100%; margin-top: 12px; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.popup .actions { align-items: stretch; }
+.popup .actions .button { flex: 1; }
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; cursor: pointer; }
+.row b, .block b { display: block; font-weight: 600; }
+.row small, .block small { display: block; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+main > * + *, .card > * + * { border-top: 1px solid var(--line); }
+
+.switch {
+  appearance: none; position: relative; flex: none; width: 42px; height: 24px; margin: 0;
+  border: 1px solid var(--control-line); border-radius: 12px; background: var(--panel); cursor: pointer; transition: background .16s;
+}
+.switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--muted); transition: transform .16s;
+}
+.switch:checked { background: var(--accent); border-color: var(--accent); }
+.switch:checked::after { transform: translateX(18px); background: var(--ink); }
+
+.block { padding: 14px 16px; }
+.popup .block > p, .block legend { margin-bottom: 8px; color: var(--muted); font-size: 13px; }
+.block legend { float: left; width: 100%; } /* keeps it off the top border */
+.chips { clear: both; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+.chips label { position: relative; cursor: pointer; }
+.chips span { display: block; padding: 6px 11px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); }
+.chips label:hover span { border-color: var(--control-line); }
+.chips input:checked + span { border-color: var(--accent); color: var(--accent); }
+.langs input, .chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.langs input:focus-visible + span, .chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.field { width: 100%; padding: 7px 10px; border: 1px solid var(--control-line); border-radius: 5px; background: var(--bg); }
+select.field { flex: none; width: auto; max-width: 50%; }
+.field--number { flex: none; width: 96px; }
+textarea.field { display: block; margin: 10px 0; resize: vertical; }
+.error { margin-top: 8px; font-size: 13px; color: #ff9d8f; }
+.popup > .error { margin: 0; padding: 0 16px 12px; }
+
+.foot { padding: 12px 16px 16px; border-top: 1px solid var(--line); }
+.foot .button { width: 100%; }
+
+/* Settings page */
+.options {
+  min-height: 100vh; padding: 40px 24px;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.options main { display: grid; gap: 20px; width: min(640px, 100%); margin: 0 auto; }
+.options main > * { border-top: 0; }
+.options .head { display: flex; align-items: center; justify-content: space-between; }
+.options .brand { font-size: 28px; gap: 12px; }
+.options .brand img { width: 40px; height: 40px; }
+.options .card { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.card h2 { padding: 16px 16px 12px; font: 700 18px/1.2 var(--display); }
+.card .block > p:first-child { margin-bottom: 10px; }
+.card .block > p, .note { color: var(--muted); font-size: 13px; }
+.card .button { background: var(--art); }
+.card .button--primary { background: var(--accent); }
+.done { color: var(--accent); font-size: 13px; }
+
+/* Sleeping tab */
+.sleep {
+  display: grid; place-items: center; position: fixed; inset: 0; width: 100%; height: 100%; padding: 24px; border: 0; background: #1d1e20; color: #a9abaf; cursor: pointer;
+}
+/* The whole page is this one button and always has focus, so a ring would only frame the window. */
+.sleep:focus-visible { outline: none; }
+.sleep__logo { position: relative; width: 168px; height: 168px; color: #75652f; transition: color var(--wake); }
+.sleep__logo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sleep__logo path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sleep__logo circle { fill: currentColor; }
+/* Asleep, the fox is folded down to its nose. Each part is squashed flat onto the edge it shares with the
+   one before (the rotation lines that edge up with an axis); waking unfolds the cheeks, then the ears. */
+.cheek {
+  transform: translate(16px, 29px) rotate(-12.529deg) scale(0, 1) rotate(12.529deg) translate(-16px, -29px);
+  transition: transform calc(var(--wake) / 2) ease-in;
+}
+.ear {
+  transform: translate(12px, 11px) rotate(-33.69deg) scale(1, 0) rotate(33.69deg) translate(-12px, -11px);
+  transition: transform calc(var(--wake) / 2) calc(var(--wake) / 2) ease-out;
+}
+.sleep--awake .cheek { transform: translate(16px, 29px) rotate(-12.529deg) scale(1, 1) rotate(12.529deg) translate(-16px, -29px); }
+.sleep--awake .ear { transform: translate(12px, 11px) rotate(-33.69deg) scale(1, 1) rotate(33.69deg) translate(-12px, -11px); }
+.sleep__text { position: absolute; top: calc(50% + 116px); left: 24px; right: 24px; display: grid; justify-items: center; gap: 24px; }
+.sleep__page { max-width: min(560px, 100%); overflow-wrap: anywhere; font-size: 13px; }
+.sleep__page b { display: block; margin-bottom: 4px; color: #d6d7d9; font-size: 16px; }
+.sleep__page > * { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.sleep__hint { font-size: 13px; }
+.sleep--awake .sleep__logo { color: var(--accent); }
+.sleep--awake 
+@media (prefers-reduced-motion: reduce) { .switch, .switch::after, .sleep__logo, 

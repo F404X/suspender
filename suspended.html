@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F404X Suspender</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="suspended.js"></script>
+</head>
+<body>
+  <button class="sleep" id="wake" type="button" autofocus>
+    <span class="sleep__logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 29L12 11H20Z"/><circle cx="12" cy="11" r="1.9"/><circle cx="20" cy="11" r="1.9"/><circle cx="16" cy="29" r="2.6"/>
+        <g class="cheek">
+          <path d="M12 11L3 17L16 29"/><circle cx="3" cy="17" r="1.9"/>
+          <g class="ear"><path d="M12 11L4 3L3 17"/><circle cx="4" cy="3" r="1.9"/></g>
+        </g>
+        <g transform="matrix(-1 0 0 1 32 0)"><g class="cheek">
+          <path d="M12 11L3 17L16 29"/><circle cx="3" cy="17" r="1.9"/>
+          <g class="ear"><path d="M12 11L4 3L3 17"/><circle cx="4" cy="3" r="1.9"/></g>
+        </g></g>
+      </svg>
+    </span>
+    <span class="sleep__text">
+      <span class="sleep__page" id="page" hidden><b id="title"></b><span id="url"></span></span>
+      <span class="sleep__hint" id="hint" role="status"></span>
+    </span>
+  </button>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>F404X Suspender</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body class="popup">
+  <header class="top">
+    <h1 class="brand"><img src="icons/icon.svg" alt="">F404X Suspender</h1>
+    <div class="langs" role="radiogroup" data-i18n-label="language">
+      <label><input type="radio" name="lang" value="en" aria-label="English"><span>EN</span></label>
+      <label><input type="radio" name="lang" value="ru" aria-label="Русский"><span>RU</span></label>
+      <label><input type="radio" name="lang" value="es" aria-label="Español"><span>ES</span></label>
+      <label><input type="radio" name="lang" value="pt-BR" aria-label="Português (Brasil)"><span>PT</span></label>
+    </div>
+  </header>
+
+  <section class="hero" aria-live="polite">
+    <p data-i18n="asleep"></p>
+    <strong id="count"></strong>
+    <button class="button button--primary" id="main" type="button"></button>
+  </section>
+
+  <main>
+    <section class="block">
+      <p data-i18n="windowHint"></p>
+      <div class="actions">
+        <button class="button" id="others" type="button" data-i18n="suspendOthers"></button>
+        <button class="button" id="wake-all" type="button" data-i18n="wakeAll"></button>
+      </div>
+    </section>
+    <label class="row" id="site-row">
+      <span><b data-i18n="neverSite"></b><small id="site"></small></span>
+      <input class="switch" id="listed" type="checkbox" role="switch">
+    </label>
+    <fieldset class="block">
+      <legend data-i18n="after"></legend>
+      <div class="chips" id="times"></div>
+    </fieldset>
+  </main>
+  <p class="error" id="error" role="alert" data-i18n="saveFailed" hidden></p>
+
+  <footer class="foot"><button class="button" id="settings" type="button" data-i18n="settings"></button></footer>
+</body>
+</html>
